@@ -48,11 +48,10 @@
   <source src="mp4/android.mp4" type="video/mp4">
 </video>
 
-
                     <li><a href="index.html">INICIO</a></li>
+                    <li><a href="ofertas.html">RADAR GAMER</a></li>
                     <li><a href="mapa.html">LOCALES</a></li>
-                    <li><a href="ofertas.html">PROMOS EXCLUSIVAS</a></li>
-                    <li><a href="rule.html">RULETA</a></li>
+                    <li><a href="rule.html">SALA DE LA SUERTE</a></li>
                 </ul>
             </div>
         </nav>
@@ -175,12 +174,76 @@
 
         <div id="crack"></div>
 
-        <div id="popup">
-            <video id="resultVideo" src="mp4/tf.mp4" playsinline preload="auto"></video>
-            <div id="popupContent">
-                <h2 id="winnerText"></h2>
-                <button id="continueBtn" style="font-family: 'Luckiest Guy', cursive;">CONTINUAR</button>
-            </div>
+        <div id="popup" aria-hidden="true">
+            <section class="fortune-frame" role="dialog" aria-modal="true" aria-labelledby="winnerText">
+                <video id="resultVideo" src="mp4/tf.mp4" playsinline muted preload="auto"></video>
+                <div class="social-shade" aria-hidden="true"></div>
+
+                <aside class="desktop-sidebar" aria-label="Menú del feed de videos">
+                    <div class="desktop-brand"><i class="fa fa-bars" aria-hidden="true"></i></div>
+                    <div class="desktop-search"><i class="fa fa-search" aria-hidden="true"></i><span>Buscar</span></div>
+                    <div class="desktop-link is-active"><i class="fa fa-home" aria-hidden="true"></i>Para ti</div>
+                    <div class="desktop-link"><i class="fa fa-compass" aria-hidden="true"></i>Explorar</div>
+                    <div class="desktop-link"><i class="fa fa-user-plus" aria-hidden="true"></i>Siguiendo</div>
+                    <div class="desktop-link"><i class="fa fa-film" aria-hidden="true"></i>Minidramas</div>
+                    <div class="desktop-link"><i class="fa fa-television" aria-hidden="true"></i>LIVE</div>
+                    <div class="desktop-link"><i class="fa fa-plus-square" aria-hidden="true"></i>Cargar</div>
+                    <div class="desktop-link"><i class="fa fa-user-o" aria-hidden="true"></i>Perfil</div>
+                    <div class="desktop-link"><i class="fa fa-ellipsis-h" aria-hidden="true"></i>Más</div>
+                    <button class="desktop-login" type="button">Iniciar sesión</button>
+                    <div class="desktop-footer">Empresa<br>Programa<br>Términos y políticas</div>
+                </aside>
+
+                <div class="phone-status" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="status-icons"><i class="fa fa-signal"></i><i class="fa fa-wifi"></i><i class="fa fa-battery-full"></i></span>
+                </div>
+
+                <header class="social-topbar">
+                    <span class="live-badge"><i class="fa fa-television" aria-hidden="true"></i> LIVE</span>
+                    <span class="following-label">Siguiendo <i class="notification-dot" aria-hidden="true"></i></span>
+                    <span class="for-you-label">Para ti</span>
+                    <span class="topbar-underline" aria-hidden="true"></span>
+                    <i class="fa fa-search search-symbol" aria-hidden="true"></i>
+                </header>
+
+                <aside class="social-actions" aria-label="Acciones del video">
+                    <div class="creator-avatar" aria-hidden="true">ZG<span>+</span></div>
+                    <div class="social-action"><i class="fa fa-heart" aria-hidden="true"></i><span>352.7K</span></div>
+                    <div class="social-action"><i class="fa fa-comment" aria-hidden="true"></i><span>4,906</span></div>
+                    <div class="social-action"><i class="fa fa-bookmark" aria-hidden="true"></i><span>67.1K</span></div>
+                    <div class="social-action"><i class="fa fa-share" aria-hidden="true"></i><span>Compartir</span></div>
+                </aside>
+
+                <div class="desktop-arrows" aria-hidden="true">
+                    <span><i class="fa fa-chevron-up"></i></span>
+                    <span><i class="fa fa-chevron-down"></i></span>
+                </div>
+
+                <div id="popupContent" class="social-caption">
+                    <div class="creator-name">@ARZARO</div>
+                    <h2 id="winnerText"></h2>
+                    <p>La suerte ya decidió. ¿Te animas a girar?</p>
+                    <button id="continueBtn" type="button" style="font-family: 'Luckiest Guy', cursive;">CONTINUAR</button>
+                    <div class="sound-credit"><i class="fa fa-music" aria-hidden="true"></i> Sonido original · Zona Gamer</div>
+                </div>
+
+                <nav class="social-bottom-nav" aria-label="Navegación del video">
+                    <span class="nav-item is-selected"><i class="fa fa-home" aria-hidden="true"></i>Inicio</span>
+                    <span class="nav-item"><i class="fa fa-users" aria-hidden="true"></i>Amigos</span>
+                    <span class="create-item" aria-hidden="true"><i class="fa fa-plus"></i></span>
+                    <span class="nav-item"><i class="fa fa-inbox" aria-hidden="true"></i>Bandeja</span>
+                    <span class="nav-item"><i class="fa fa-user" aria-hidden="true"></i>Perfil</span>
+                </nav>
+
+                <div class="desktop-video-controls" aria-hidden="true">
+                    <div class="desktop-progress"><span></span></div>
+                    <div class="desktop-control-row">
+                        <span><i class="fa fa-play"></i> 00:01 / 00:38</span>
+                        <span>1.0x　 CC　 <i class="fa fa-volume-up"></i>　•••</span>
+                    </div>
+                </div>
+            </section>
         </div>
     </section>
     <audio id="spinSound" src="#"></audio>
@@ -550,11 +613,10 @@
             winnerText.textContent = "Resultado: " + winner()
 
             popup.style.display = "flex"
+            popup.setAttribute("aria-hidden", "false")
             popup.classList.add("golden-sky")
             resultVideo.currentTime = 0
             resultVideo.play().catch(error => console.warn("No se pudo iniciar el video del resultado:", error))
-
-            crack.style.display = "block"
 
             waitTimer = setTimeout(() => {
 
@@ -569,6 +631,7 @@
             clearTimeout(waitTimer)
 
             popup.style.display = "none"
+            popup.setAttribute("aria-hidden", "true")
             popup.classList.remove("golden-sky")
 
             endSound.pause()

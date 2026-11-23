@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" sizes="32x32" /> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" sizes="32x32" />
     <link rel="icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" sizes="592x592" />
     <link rel="apple-touch-icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" />
     <meta name="msapplication-TileImage" content="logo3" />
@@ -12,225 +13,211 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" href="img/ojos.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <title>LOCALES</title>
 </head>
 
 <body>
-<header>
-<nav>
-<div class="nav-container">
+    <header>
+        <nav>
+            <div class="nav-container">
 
-<a href="index.html" class="logo" id="logoCuervo">
-   <img src="img/logo2.png" class="xyz" alt="ARZARO">
-</a>
+                <a href="index.html" class="logo" id="logoCuervo">
+                    <img src="img/logo2.png" class="xyz" alt="ARZARO">
+                </a>
 
-<audio id="sonidoCuervo" preload="auto">
+                <audio id="sonidoCuervo" preload="auto">
       <source src="mp3/cuervo2.mp3" type="audio/mpeg">
    </audio>
 
 
-<button class="menu-btn" id="menuBtn">☰</button>
+                <button class="menu-btn" id="menuBtn">☰</button>
 
 
-   <audio id="sonidoRayo" preload="auto">
+                <audio id="sonidoRayo" preload="auto">
     <source src="mp3/rain-and-raven.mp3" type="audio/mpeg">
 </audio>
-<audio id="menuMusic" loop>
+                <audio id="menuMusic" loop>
   <source src="mp3/android.mp3" type="audio/mp3">
 </audio>
 
-<ul class="nav-links" id="navLinks">
+                <ul class="nav-links" id="navLinks">
 
-  <video loop autoplay muted class="minivideo video-menu"  id="menuVideo">
+                    <video loop autoplay muted class="minivideo video-menu" id="menuVideo">
   <source src="mp4/android.mp4" type="video/mp4">
 </video>
 
 
-<li><a href="index.html">INICIO</a></li>
-<li><a href="mapa.html">LOCALES</a></li>
-<li><a href="ofertas.html">PROMOS EXCLUSIVAS</a></li>
-<li><a href="rule.html">RULETA</a></li>
-</ul>
-</div>
-</nav>
-</header>
-<script>
-const logo = document.getElementById("logoCuervo");
-const sonido = document.getElementById("sonidoCuervo");
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="ofertas.html">RADAR GAMER</a></li>
+                    <li><a href="mapa.html">LOCALES</a></li>
+                    <li><a href="rule.html">SALA DE LA SUERTE</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <script>
+        const logo = document.getElementById("logoCuervo");
+        const sonido = document.getElementById("sonidoCuervo");
 
-logo.addEventListener("click", function(event) {
-    event.preventDefault();
+        logo.addEventListener("click", function(event) {
+            event.preventDefault();
 
-    sonido.currentTime = 0;
+            sonido.currentTime = 0;
 
-    sonido.play()
-        .then(() => {
-            console.log("Sonido OK");
+            sonido.play()
+                .then(() => {
+                    console.log("Sonido OK");
 
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 500);
-        })
-        .catch(error => {
-            console.error("Error de audio:", error);
-            window.location.href = "index.html";
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 500);
+                })
+                .catch(error => {
+                    console.error("Error de audio:", error);
+                    window.location.href = "index.html";
+                });
         });
-});
-</script>
+    </script>
 
-<script type="text/javascript">
-    window.addEventListener("scroll", function(){
-    var header = document.querySelector("header");
-    header.classList.toggle("abajo",window.scrollY>0);
-})
-</script>
- <!-- script del menu -->
-<script>
+    <script type="text/javascript">
+        window.addEventListener("scroll", function() {
+            var header = document.querySelector("header");
+            header.classList.toggle("abajo", window.scrollY > 0);
+        })
+    </script>
+    <!-- script del menu -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        const links = navLinks.querySelectorAll("a");
+        const music = document.getElementById("menuMusic");
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-const links = navLinks.querySelectorAll("a");
-const music = document.getElementById("menuMusic");
+        menuBtn.addEventListener("click", () => {
 
-menuBtn.addEventListener("click", () =>{
+            navLinks.classList.toggle("active");
 
-  navLinks.classList.toggle("active");
+            if (navLinks.classList.contains("active")) {
+                menuBtn.innerHTML = "✖";
+                menuBtn.setAttribute("aria-expanded", "true");
 
-  if(navLinks.classList.contains("active")){
-    menuBtn.innerHTML = "✖";
-    menuBtn.setAttribute("aria-expanded","true");
+                // reproducir musica
+                music.play();
 
-    // reproducir musica
-    music.play();
+            } else {
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
 
-  }else{
-    menuBtn.innerHTML = "☰";
-    menuBtn.setAttribute("aria-expanded","false");
+                // detener musica
+                music.pause();
+                music.currentTime = 0;
+            }
 
-    // detener musica
-    music.pause();
-    music.currentTime = 0;
-  }
+        });
 
-});
+        links.forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
 
-links.forEach(link => {
-  link.addEventListener("click",() => {
-    navLinks.classList.remove("active");
-    menuBtn.innerHTML = "☰";
-    menuBtn.setAttribute("aria-expanded","false");
-
-    music.pause();
-    music.currentTime = 0;
-  })
-});
-
-</script>
+                music.pause();
+                music.currentTime = 0;
+            })
+        });
+    </script>
 
 
-<!-- mapas -->
-<section class="ubicacion">
-<div class="izquierda">
-<div class="d1">
-    <h1 style="color: #1e3932;margin: 16px 0px;">Locales cerca de ti</h1>
-<p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Neque mollitia, laboriosam magnam quasi tenetur, velit at voluptatum aperiam officiis tempora, similique doloremque et. Facilis perferendis explicabo error nemo quo velit!</p>
+    <!-- mapas -->
+    <section class="ubicacion">
+        <div class="izquierda">
+            <div class="d1">
+                <h1 style="color: #1e3932;margin: 16px 0px;">Locales cerca de ti</h1>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Neque mollitia, laboriosam magnam quasi tenetur, velit at voluptatum aperiam officiis tempora, similique doloremque et. Facilis perferendis explicabo error nemo quo velit!</p>
 
-    <a class="boton-menu" href="pidelo.html" style="text-decoration: none;">
-        <span class="icono-menu"></span>
-        <span style="text-decoration: none;">IR A MENÚ</span>
-    </a>
+                <a class="boton-menu" href="pidelo.html" style="text-decoration: none;">
+                    <span class="icono-menu"></span>
+                    <span style="text-decoration: none;">IR A MENÚ</span>
+                </a>
 
-</div>
-</div>
-
-
-<div class="derecha">
-   <!-- TÍTULO -->
-
-    <div class="titulo">
-        <span>⌖</span>
-        ARZARO
-    </div>
+            </div>
+        </div>
 
 
-    <div class="locales">
+        <div class="derecha">
+            <!-- TÍTULO -->
+
+            <div class="titulo">
+                <span>⌖</span> ARZARO
+            </div>
 
 
-        <!-- ================================================= -->
-        <!-- LAS GARDENIAS -->
-        <!-- ================================================= -->
+            <div class="locales">
 
-        <div class="local" data-local="gardenias">
 
-            <button class="cerrar" onclick="cerrarLocal(event)">
+                <!-- ================================================= -->
+                <!-- LAS GARDENIAS -->
+                <!-- ================================================= -->
+
+                <div class="local" data-local="gardenias">
+
+                    <button class="cerrar" onclick="cerrarLocal(event)">
                 ×
             </button>
 
-            <div class="nombre">
-                (2104) LAS GARDENIAS
-            </div>
-
-            <div class="direccion">
-                Av. Benavides 5350, Miraflores,<br>
-                Lima, Lima, 150122, PE
-            </div>
-
-            <div class="telefono">
-                Teléfono 419-1919
-            </div>
-
-
-            <div class="despacho">
-
-                <div class="despacho-titulo">
-                    Tipo de Despacho
-                </div>
-
-                <div class="opciones">
-
-                    <div class="opcion">
-                        <span class="icono">♧</span>
-                        Delivery
+                    <div class="nombre">
+                        (2104) LAS GARDENIAS
                     </div>
 
-                    <div class="opcion">
-                        <span class="icono">⌖</span>
-                        Retiro en Tienda
+                    <div class="direccion">
+                        Av. Benavides 5350, Miraflores,<br> Lima, Lima, 150122, PE
                     </div>
 
-                </div>
+                    <div class="telefono">
+                        Teléfono 419-1919
+                    </div>
 
-            </div>
+
+                    <div class="despacho">
+
+                        <div class="despacho-titulo">
+                            Tipo de Despacho
+                        </div>
+
+                        <div class="opciones">
+
+                            <div class="opcion">
+                                <span class="icono">♧</span> Delivery
+                            </div>
+
+                            <div class="opcion">
+                                <span class="icono">⌖</span> Retiro en Tienda
+                            </div>
+
+                        </div>
+
+                    </div>
 
 
-            <button
-                class="btn-local"
-                onclick="mostrarLocal(this)">
+                    <button class="btn-local" onclick="mostrarLocal(this)">
                 Ver local
             </button>
 
 
-            <!-- MAPA -->
+                    <!-- MAPA -->
 
-            <div class="mapa-container">
+                    <div class="mapa-container">
 
-                <iframe
-                    class="mapa"
-                    src="https://www.google.com/maps?q=Av.+Benavides+5350,+Miraflores,+Lima,+Peru&output=embed"
-                    loading="lazy"
-                    allowfullscreen>
+                        <iframe class="mapa" src="https://www.google.com/maps?q=Av.+Benavides+5350,+Miraflores,+Lima,+Peru&output=embed" loading="lazy" allowfullscreen>
                 </iframe>
 
 
-                <div class="direccion-container">
+                        <div class="direccion-container">
 
-                    <button
-                        class="btn-direccion"
-                        onclick="irGoogleMaps(
+                            <button class="btn-direccion" onclick="irGoogleMaps(
                             'Av. Benavides 5350, Miraflores, Lima, Peru'
                         )">
 
@@ -238,86 +225,74 @@ links.forEach(link => {
 
                     </button>
 
+                        </div>
+
+                    </div>
+
                 </div>
 
-            </div>
-
-        </div>
 
 
+                <!-- ================================================= -->
+                <!-- LA FONTANA -->
+                <!-- ================================================= -->
 
-        <!-- ================================================= -->
-        <!-- LA FONTANA -->
-        <!-- ================================================= -->
+                <div class="local" data-local="fontana">
 
-        <div class="local" data-local="fontana">
-
-            <button class="cerrar" onclick="cerrarLocal(event)">
+                    <button class="cerrar" onclick="cerrarLocal(event)">
                 ×
             </button>
 
-            <div class="nombre">
-                (2138) LA FONTANA
-            </div>
-
-            <div class="direccion">
-                Av. La Molina Lt. 111 Mz. A Urb.<br>
-                Residencial Monterrico, La Molina,<br>
-                Lima, Lima, 150114, PE
-            </div>
-
-            <div class="telefono">
-                Teléfono 419-1919
-            </div>
-
-
-            <div class="despacho">
-
-                <div class="despacho-titulo">
-                    Tipo de Despacho
-                </div>
-
-                <div class="opciones">
-
-                    <div class="opcion">
-                        <span class="icono">♧</span>
-                        Delivery
+                    <div class="nombre">
+                        (2138) LA FONTANA
                     </div>
 
-                    <div class="opcion">
-                        <span class="icono">⌖</span>
-                        Retiro en Tienda
+                    <div class="direccion">
+                        Av. La Molina Lt. 111 Mz. A Urb.<br> Residencial Monterrico, La Molina,<br> Lima, Lima, 150114, PE
                     </div>
 
-                </div>
+                    <div class="telefono">
+                        Teléfono 419-1919
+                    </div>
 
-            </div>
+
+                    <div class="despacho">
+
+                        <div class="despacho-titulo">
+                            Tipo de Despacho
+                        </div>
+
+                        <div class="opciones">
+
+                            <div class="opcion">
+                                <span class="icono">♧</span> Delivery
+                            </div>
+
+                            <div class="opcion">
+                                <span class="icono">⌖</span> Retiro en Tienda
+                            </div>
+
+                        </div>
+
+                    </div>
 
 
-            <button
-                class="btn-local"
-                onclick="mostrarLocal(this)">
+                    <button class="btn-local" onclick="mostrarLocal(this)">
                 Ver local
             </button>
 
 
-            <!-- MAPA -->
+                    <!-- MAPA -->
 
-            <div class="mapa-container">
+                    <div class="mapa-container">
 
-                <iframe
-                    class="mapa"
-                    src="https://www.google.com/maps?q=Av.+La+Molina+111,+La+Molina,+Lima,+Peru&output=embed"
-                    loading="lazy"
-                    allowfullscreen>
+                        <iframe class="mapa" src="https://www.google.com/maps?q=Av.+La+Molina+111,+La+Molina,+Lima,+Peru&output=embed" loading="lazy" allowfullscreen>
                 </iframe>
 
 
-                <div class="direccion-container">
+                        <div class="direccion-container">
 
-                    <button
-                        class="btn-direccion"
-                        onclick="irGoogleMaps(
+                            <button class="btn-direccion" onclick="irGoogleMaps(
                             'Av. La Molina 111, La Molina, Lima, Peru'
                         )">
 
@@ -325,85 +300,74 @@ links.forEach(link => {
 
                     </button>
 
+                        </div>
+
+                    </div>
+
                 </div>
 
-            </div>
-
-        </div>
 
 
+                <!-- ================================================= -->
+                <!-- LARCO -->
+                <!-- ================================================= -->
 
-        <!-- ================================================= -->
-        <!-- LARCO -->
-        <!-- ================================================= -->
+                <div class="local" data-local="larco">
 
-        <div class="local" data-local="larco">
-
-            <button class="cerrar" onclick="cerrarLocal(event)">
+                    <button class="cerrar" onclick="cerrarLocal(event)">
                 ×
             </button>
 
-            <div class="nombre">
-                (2111) LARCO
-            </div>
-
-            <div class="direccion">
-                Av. Larco 461, Miraflores, Lima,<br>
-                Lima, 15012, PE
-            </div>
-
-            <div class="telefono">
-                Teléfono 1231321
-            </div>
-
-
-            <div class="despacho">
-
-                <div class="despacho-titulo">
-                    Tipo de Despacho
-                </div>
-
-                <div class="opciones">
-
-                    <div class="opcion">
-                        <span class="icono">♧</span>
-                        Delivery
+                    <div class="nombre">
+                        (2111) LARCO
                     </div>
 
-                    <div class="opcion">
-                        <span class="icono">⌖</span>
-                        Retiro en Tienda
+                    <div class="direccion">
+                        Av. Larco 461, Miraflores, Lima,<br> Lima, 15012, PE
                     </div>
 
-                </div>
+                    <div class="telefono">
+                        Teléfono 1231321
+                    </div>
 
-            </div>
+
+                    <div class="despacho">
+
+                        <div class="despacho-titulo">
+                            Tipo de Despacho
+                        </div>
+
+                        <div class="opciones">
+
+                            <div class="opcion">
+                                <span class="icono">♧</span> Delivery
+                            </div>
+
+                            <div class="opcion">
+                                <span class="icono">⌖</span> Retiro en Tienda
+                            </div>
+
+                        </div>
+
+                    </div>
 
 
-            <button
-                class="btn-local"
-                onclick="mostrarLocal(this)">
+                    <button class="btn-local" onclick="mostrarLocal(this)">
                 Ver local
             </button>
 
 
-            <!-- MAPA -->
+                    <!-- MAPA -->
 
-            <div class="mapa-container">
+                    <div class="mapa-container">
 
-                <iframe
-                    class="mapa"
-                    src="https://www.google.com/maps?q=Av.+Larco+461,+Miraflores,+Lima,+Peru&output=embed"
-                    loading="lazy"
-                    allowfullscreen>
+                        <iframe class="mapa" src="https://www.google.com/maps?q=Av.+Larco+461,+Miraflores,+Lima,+Peru&output=embed" loading="lazy" allowfullscreen>
                 </iframe>
 
 
-                <div class="direccion-container">
+                        <div class="direccion-container">
 
-                    <button
-                        class="btn-direccion"
-                        onclick="irGoogleMaps(
+                            <button class="btn-direccion" onclick="irGoogleMaps(
                             'Av. Larco 461, Miraflores, Lima, Peru'
                         )">
 
@@ -411,80 +375,64 @@ links.forEach(link => {
 
                     </button>
 
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
 
         </div>
-
-    </div>
-
-</div>
-</section>
+    </section>
 
 
 
 
-<!-- pie de pagina  -->
+    <!-- pie de pagina  -->
 
-<footer class="pie-pagina" style="background-color: #1e3932;">
+    <footer class="pie-pagina" style="background-color: #1e3932;">
         <div class="grupo-1">
-          <div class="box">
-                        <figure>
-    <img 
-        src="img/logo444.png"
-        alt="ARZARO"
-        id="logo444"
-        class="logo-rayo"
-    />
-</figure>
-          </div>
-          <div class="box" style="background-color: #1e3932;">
-            <h2>¿Quiénes somos?</h2>
-            <p>
-
-Es una marca creada para disfrutar momentos especiales y mucho más. Una experiencia donde el sabor, la calidad y el estilo se combinan para ofrecer algo diferente.            </p>
-            <p>
-              para mas informacion comuniquese con nosotros.
-            </p>
-          </div>
-          <div class="box" style="background-color: #1e3932;">
-            <h2>SIGUENOS:</h2>
-            <div class="redes-container">
-              <ul>
-                <li>
-                  <a
-                    href="#"
-                    class="facebook"
-                    ><i class="fab fa-facebook-f"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="instagram"
-                    ><i class="fab fa-instagram"></i
-                  ></a>
-                </li>
-                <li>
-                  <a href="#" class="twitter"
-                    ><i class="fab fa-twitter"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="youtube"
-                    ><i class="fab fa-youtube"></i
-                  ></a>
-                </li>
-              </ul>
+            <div class="box">
+                <figure>
+                    <img src="img/logo444.png" alt="ARZARO" id="logo444" class="logo-rayo" />
+                </figure>
             </div>
-          </div>
+            <div class="box" style="background-color: #1e3932;">
+                <h2>¿Quiénes somos?</h2>
+                <p>
+
+                    Es una marca creada para disfrutar momentos especiales y mucho más. Una experiencia donde el sabor, la calidad y el estilo se combinan para ofrecer algo diferente. </p>
+                <p>
+                    para mas informacion comuniquese con nosotros.
+                </p>
+            </div>
+            <div class="box" style="background-color: #1e3932;">
+                <h2>SIGUENOS:</h2>
+                <div class="redes-container">
+                    <ul>
+                        <li>
+                            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i
+                  ></a>
+                        </li>
+                        <li>
+                            <a href="#" class="instagram"><i class="fab fa-instagram"></i
+                  ></a>
+                        </li>
+                        <li>
+                            <a href="#" class="twitter"><i class="fab fa-twitter"></i
+                  ></a>
+                        </li>
+                        <li>
+                            <a href="#" class="youtube"><i class="fab fa-youtube"></i
+                  ></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
         <div class="grupo-2">
-          <small
-            >&copy; 2025 <b>ARZARO</b> - Todos los Derechos
+            <small>&copy; 2025 <b>ARZARO</b> - Todos los Derechos
             Reservados.</small
           >
         </div>

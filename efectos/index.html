@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Animal — efecto de baile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171a18;
+      --paper: #f6f1e7;
+      --orange: #ff503d;
+      --blue: #303e7c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Arial Black", "Arial Bold", Arial, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 0;
+      width: min(100%, 760px);
+      padding: 48px 24px 56px;
+      isolation: isolate;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font: 700 11px/1 Arial, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(56px, 15vw, 112px);
+      line-height: .9;
+      letter-spacing: -.09em;
+      text-transform: uppercase;
+    }
+
+    .character-wrap {
+      position: relative;
+      width: min(78vw, 370px);
+      height: min(62vw, 280px);
+      margin-top: -4px;
+      display: grid;
+      place-items: center;
+    }
+
+    .character {
+      width: 222px;
+      height: 248px;
+      max-width: 100%;
+      background-image: url("animal-ape.png");
+      background-repeat: no-repeat;
+      background-size: 5328px 248px;
+      background-position: 0 0;
+      transform: scale(1.12);
+      transform-origin: center bottom;
+      image-rendering: auto;
+      animation: idle 0.7s steps(8) infinite;
+    }
+
+    .character.dancing {
+      animation: boogie 1.25s steps(16) 8;
+    }
+
+    @keyframes idle {
+      from { background-position: 0 0; }
+      to { background-position: -1776px 0; }
+    }
+
+    @keyframes boogie {
+      from { background-position: -1776px 0; }
+      to { background-position: -5328px 0; }
+    }
+
+    .shadow {
+      position: absolute;
+      z-index: -1;
+      bottom: 14px;
+      width: 170px;
+      height: 20px;
+      border-radius: 50%;
+      background: #24252a22;
+      filter: blur(3px);
+    }
+
+    button {
+      min-width: 168px;
+      padding: 17px 28px 15px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--ink);
+      box-shadow: 0 7px 0 #000;
+      font: inherit;
+      font-size: 17px;
+      letter-spacing: .1em;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    button:hover { background: var(--orange); }
+    button:active { transform: translateY(5px); box-shadow: 0 2px 0 #000; }
+    button:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+
+    .hint {
+      margin: 22px 0 0;
+      font: 600 12px/1.5 Arial, sans-serif;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+      <p class="eyebrow">Presiona para activar</p>
+    <h1>Animal</h1>
+    <div class="character-wrap" aria-live="polite">
+      <div class="character" id="character" role="img" aria-label="Simio animado"></div>
+      <span class="shadow" aria-hidden="true"></span>
+    </div>
+    <button id="danceButton" type="button" aria-controls="character">ANIMAL</button>
+    <p class="hint" id="hint">Un clic y empieza el baile</p>
+  </main>
+
+  <script>
+    const character = document.getElementById('character');
+    const button = document.getElementById('danceButton');
+    const hint = document.getElementById('hint');
+
+    button.addEventListener('click', () => {
+      if (character.classList.contains('dancing')) {
+        character.classList.remove('dancing');
+        button.setAttribute('aria-pressed', 'false');
+        hint.textContent = 'Un clic y empieza el baile';
+        return;
+      }
+
+      // El baile empieza en el cuadro 8, donde comienza el tramo activo del sprite.
+      character.classList.add('dancing');
+      button.setAttribute('aria-pressed', 'true');
+      hint.textContent = '¡Que siga el ritmo!';
+    });
+
+    character.addEventListener('animationend', (event) => {
+      if (event.animationName !== 'boogie') return;
+      character.classList.remove('dancing');
+      button.setAttribute('aria-pressed', 'false');
+      hint.textContent = 'Un clic y empieza el baile';
+    });
+  </script>
+</body>
+</html>

@@ -1,200 +1,294 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" sizes="32x32" /> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" sizes="32x32" />
     <link rel="icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" sizes="592x592" />
     <link rel="apple-touch-icon" href="https://cdn.glitch.global/c8ae3563-7820-43f9-9f9d-9f7a9c05c680/Sin%20t%C3%ADtuloL.png?v=1686265807779" />
     <meta name="msapplication-TileImage" content="logo3" />
     <link rel="stylesheet" href="ofertas/estilos.css">
     <link rel="icon" href="img/ojos.ico">
-       <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Ofertas</title>
+    <meta name="description" content="Noticias, lanzamientos y ofertas del mundo gamer en el Radar Gamer ARZARO.">
+    <title>Radar Gamer | ARZARO</title>
 </head>
 
 <body>
-<header>
-    <nav>
-<div class="nav-container">
-<a href="index.html" class="logo" id="logoCuervo">
-   <img src="img/logo2.png" class="xyz" alt="ARZARO">
-</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="index.html" class="logo" id="logoCuervo">
+                    <img src="img/logo2.png" class="xyz" alt="ARZARO">
+                </a>
 
-<audio id="sonidoCuervo" preload="auto">
+                <audio id="sonidoCuervo" preload="auto">
       <source src="mp3/cuervo2.mp3" type="audio/mpeg">
    </audio>
 
-<button class="menu-btn" id="menuBtn">☰</button>
+                <button class="menu-btn" id="menuBtn">☰</button>
 
 
-   <audio id="sonidoRayo" preload="auto">
+                <audio id="sonidoRayo" preload="auto">
     <source src="mp3/rayo1.mp3" type="audio/mpeg">
 </audio>
 
-<audio id="menuMusic" loop>
+                <audio id="menuMusic" loop>
   <source src="mp3/android.mp3" type="audio/mp3">
 </audio>
 
-<ul class="nav-links" id="navLinks">
+                <ul class="nav-links" id="navLinks">
 
-  <video loop autoplay muted class="minivideo video-menu"  id="menuVideo">
+                    <video loop autoplay muted class="minivideo video-menu" id="menuVideo">
   <source src="mp4/android.mp4" type="video/mp4">
 </video>
 
 
-<li><a href="index.html">Inicio</a></li>
-<li><a href="rule.html">Ruleta</a></li>
-<li><a href="ofertas.html">Ofertas</a></li>
-<li><a href="mapa.html">Ubicacion</a></li>
-</ul>
-</div>
-</nav>
-</header>
-
-<script>
-const logo = document.getElementById("logoCuervo");
-const sonido = document.getElementById("sonidoCuervo");
-
-logo.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    sonido.currentTime = 0;
-
-    sonido.play()
-        .then(() => {
-            console.log("Sonido OK");
-
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 500);
-        })
-        .catch(error => {
-            console.error("Error de audio:", error);
-            window.location.href = "index.html";
-        });
-});
-</script>
-
-
-<script type="text/javascript">
-    window.addEventListener("scroll", function(){
-    var header = document.querySelector("header");
-    header.classList.toggle("abajo",window.scrollY>0);
-})
-</script>
- <!-- script del menu -->
-<script>
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-const links = navLinks.querySelectorAll("a");
-const music = document.getElementById("menuMusic");
-
-menuBtn.addEventListener("click", () =>{
-
-  navLinks.classList.toggle("active");
-
-  if(navLinks.classList.contains("active")){
-    menuBtn.innerHTML = "✖";
-    menuBtn.setAttribute("aria-expanded","true");
-
-    // reproducir musica
-    music.play();
-
-  }else{
-    menuBtn.innerHTML = "☰";
-    menuBtn.setAttribute("aria-expanded","false");
-
-    // detener musica
-    music.pause();
-    music.currentTime = 0;
-  }
-
-});
-
-links.forEach(link => {
-  link.addEventListener("click",() => {
-    navLinks.classList.remove("active");
-    menuBtn.innerHTML = "☰";
-    menuBtn.setAttribute("aria-expanded","false");
-
-    music.pause();
-    music.currentTime = 0;
-  })
-});
-
-</script>
-
-<section style="width: 100%; height: 100vh;">
-
-
-</section>
-<!-- pie de pagina  -->
-
-<footer class="pie-pagina">
-        <div class="grupo-1">
-          <div class="box">
-                                  <figure>
-    <img 
-        src="img/logo444.png"
-        alt="ARZARO"
-        id="logo444"
-        class="logo-rayo"
-    />
-</figure>
-          </div>
-          <div class="box">
-            <h2>¿Quiénes somos?</h2>
-            <p>
-              Una empresa de videojuegos ofrece experiencias únicas de entretenimiento en consola, permitiendo a los jugadores sumergirse en mundos virtuales llenos de acción, aventura y competencia. A través de consolas de última generación, juegos variados y espacios diseñados para la comodidad, brinda la oportunidad de disfrutar solo o con amigos, vivir torneos, descubrir nuevos títulos y experimentar la emoción de jugar con el mejor rendimiento y calidad. 🎮🔥
-            </p>
-            <p>
-              para mas informacion comuniquese con nosotros.
-            </p>
-          </div>
-          <div class="box">
-            <h2>SIGUENOS:</h2>
-            <div class="redes-container">
-              <ul>
-                <li>
-                  <a
-                    href="#"
-                    class="facebook"
-                    ><i class="fab fa-facebook-f"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="instagram"
-                    ><i class="fab fa-instagram"></i
-                  ></a>
-                </li>
-                <li>
-                  <a href="#" class="twitter"
-                    ><i class="fab fa-twitter"></i
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="youtube"
-                    ><i class="fab fa-youtube"></i
-                  ></a>
-                </li>
-              </ul>
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="ofertas.html">RADAR GAMER</a></li>
+                    <li><a href="mapa.html">LOCALES</a></li>
+                    <li><a href="rule.html">SALA DE LA SUERTE</a></li>
+                </ul>
             </div>
-          </div>
+        </nav>
+    </header>
+
+    <script>
+        const logo = document.getElementById("logoCuervo");
+        const sonido = document.getElementById("sonidoCuervo");
+
+        logo.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            sonido.currentTime = 0;
+
+            sonido.play()
+                .then(() => {
+                    console.log("Sonido OK");
+
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 500);
+                })
+                .catch(error => {
+                    console.error("Error de audio:", error);
+                    window.location.href = "index.html";
+                });
+        });
+    </script>
+
+
+    <script type="text/javascript">
+        window.addEventListener("scroll", function() {
+            var header = document.querySelector("header");
+            header.classList.toggle("abajo", window.scrollY > 0);
+        })
+    </script>
+    <!-- script del menu -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        const links = navLinks.querySelectorAll("a");
+        const music = document.getElementById("menuMusic");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("active");
+
+            if (navLinks.classList.contains("active")) {
+                menuBtn.innerHTML = "✖";
+                menuBtn.setAttribute("aria-expanded", "true");
+
+                // reproducir musica
+                music.play();
+
+            } else {
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                // detener musica
+                music.pause();
+                music.currentTime = 0;
+            }
+
+        });
+
+        links.forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                music.pause();
+                music.currentTime = 0;
+            })
+        });
+    </script>
+
+    <main class="radar-page">
+        <div class="radar-shell">
+            <section class="radar-hero" aria-label="Noticias destacadas">
+                <img class="hero-art" id="heroArt" src="img/genshin-version-7-2.jpg" alt="">
+                <div class="hero-copy">
+                    <span class="breaking"><i class="fa-solid fa-fire" aria-hidden="true"></i> NOTICIA DESTACADA</span>
+                    <div class="hero-game"><span class="game-mark" id="heroMark">GI</span><strong id="heroGame">GENSHIN<br>IMPACT · v7.2</strong></div>
+                    <p class="hero-kicker">RADAR GAMER · NOVIEMBRE 2026</p>
+                    <h1 id="heroTitle">Genshin Impact 7.2:<br><em>Teyvat se une ante una nueva amenaza</em></h1>
+                    <p class="hero-description" id="heroDescription">La actualización abre una nueva zona de Snezhnaya y suma a Mitya y Valeriy.</p>
+                    <a class="hero-cta" id="heroLink" href="https://www.gamespress.com/ja-JP/Genshin-Impact-Version-72-Arrives-on-November-4-as-Teyvats-Seven-Natio" target="_blank" rel="noopener">LEER NOTICIA <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="hero-dots" role="group" aria-label="Elegir noticia destacada">
+                    <button class="hero-dot is-current" aria-label="Noticia 1" aria-pressed="true"></button>
+                    <button class="hero-dot" aria-label="Noticia 2" aria-pressed="false"></button>
+                    <button class="hero-dot" aria-label="Noticia 3" aria-pressed="false"></button>
+                </div>
+            </section>
+
+            <nav class="radar-filters" aria-label="Filtrar novedades">
+                <button class="filter-btn is-active" data-filter="all"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> TODO</button>
+                <button class="filter-btn" data-filter="noticias"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> NOTICIAS</button>
+                <button class="filter-btn" data-filter="ofertas"><i class="fa-solid fa-tag" aria-hidden="true"></i> OFERTAS</button>
+            </nav>
+
+            <section class="radar-news" id="novedades">
+                <h2 class="section-heading"><span id="newsHeading">RADAR GAMER</span></h2>
+                <div class="news-list" id="newsList" aria-live="polite"></div>
+            </section>
+            <div class="radar-signature"><span aria-hidden="true">♛</span><div><strong>ARZARO</strong><em>EL RADAR DEL GAMER</em></div></div>
+        </div>
+    </main>
+    <script>
+        (() => {
+            const filters = Array.from(document.querySelectorAll('.filter-btn'));
+            const newsList = document.getElementById('newsList');
+            const articles = [
+                { category: 'noticias', tag: 'GENSHIN IMPACT', visual: 'GI', title: 'Genshin Impact 7.2: Teyvat se une ante una nueva amenaza', description: 'La actualización abre una nueva zona de Snezhnaya y suma a Mitya y Valeriy.', date: 'Noviembre 2026', image: 'img/genshin-version-7-2.jpg', url: 'https://www.gamespress.com/ja-JP/Genshin-Impact-Version-72-Arrives-on-November-4-as-Teyvats-Seven-Natio' },
+                { category: 'noticias', tag: 'HONKAI: STAR RAIL', visual: 'HSR', title: 'Honkai: Star Rail 4.7: comienza el final de Planarcadia', description: 'Aha se incorpora como personaje jugable en la nueva versión.', date: 'Noviembre 2026', image: 'img/honkai-star-rail-version-4-7.jpg', url: 'https://www.gamespress.com/it/Honkai-Star-Rail-Version-47-Now-Lay-Laughter-to-All-St-wwwhoyoversecom' },
+                { category: 'noticias', tag: 'ESTRENO', visual: 'ASHES', title: 'Ashes of the Singularity II ya está disponible', description: 'La nueva entrega de estrategia en tiempo real se estrenó en Steam el 10 de noviembre.', date: '10 noviembre 2026', image: 'img/ashes-of-the-singularity-2.jpg', url: 'https://archive.stardock.com/ashesofthesingularity/ashesofthesingularity2/press/ashes2-documents/ashes2_dateann_pressrelease.pdf' },
+                { category: 'ofertas', tag: 'OFERTA', visual: 'STEAM', title: 'Life is Strange: ofertas de la franquicia en Steam', description: 'Steam reúne varios juegos de la serie con descuentos por tiempo limitado. Revisa el precio disponible en tu región.', date: 'Hasta 2 diciembre 2026', image: '', url: 'https://store.steampowered.com/sale/lifeisstrangefranchisesale2026/' }
+            ];
+            function renderArticles(category = 'all') {
+                newsList.replaceChildren();
+                articles.filter(article => category === 'all' || article.category === category).forEach(article => {
+                    const card = document.createElement('article');
+                    card.className = 'news-card';
+                    if (article.image) {
+                        const image = document.createElement('img');
+                        image.src = article.image;
+                        image.alt = article.title;
+                        card.appendChild(image);
+                    } else {
+                        const thumb = document.createElement('div');
+                        thumb.className = 'news-thumb';
+                        const label = document.createElement('span');
+                        label.textContent = article.visual;
+                        thumb.appendChild(label);
+                        card.appendChild(thumb);
+                    }
+                    const content = document.createElement('div');
+                    content.className = 'news-content';
+                    const tag = document.createElement('span');
+                    tag.className = 'news-tag';
+                    tag.textContent = article.tag;
+                    const title = document.createElement('h3');
+                    title.textContent = article.title;
+                    const description = document.createElement('p');
+                    description.textContent = article.description;
+                    const meta = document.createElement('div');
+                    meta.className = 'news-meta';
+                    const date = document.createElement('span');
+                    date.textContent = article.date;
+                    const link = document.createElement('a');
+                    link.className = 'news-link';
+                    link.href = article.url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = 'VER FUENTE';
+                    meta.append(date, link);
+                    content.append(tag, title, description, meta);
+                    card.appendChild(content);
+                    newsList.appendChild(card);
+                });
+                document.getElementById('newsHeading').textContent = category === 'all' ? 'RADAR GAMER' : category.toUpperCase();
+            }
+            filters.forEach(button => button.addEventListener('click', () => {
+                filters.forEach(item => item.classList.remove('is-active'));
+                button.classList.add('is-active');
+                renderArticles(button.dataset.filter);
+            }));
+            renderArticles();
+            const slides = [
+                { mark: 'GI', game: 'GENSHIN<br>IMPACT · v7.2', image: 'img/genshin-version-7-2.jpg', url: 'https://www.gamespress.com/ja-JP/Genshin-Impact-Version-72-Arrives-on-November-4-as-Teyvats-Seven-Natio', title: 'Genshin Impact 7.2:<br><em>Teyvat se une ante una nueva amenaza</em>', description: 'La actualización abre una nueva zona de Snezhnaya y suma a Mitya y Valeriy.' },
+                { mark: 'HSR', game: 'HONKAI:<br>STAR RAIL · v4.7', image: 'img/honkai-star-rail-version-4-7.jpg', url: 'https://www.gamespress.com/it/Honkai-Star-Rail-Version-47-Now-Lay-Laughter-to-All-St-wwwhoyoversecom', title: 'Honkai: Star Rail 4.7:<br><em>comienza el final de Planarcadia</em>', description: 'Aha se incorpora como personaje jugable en la nueva versión.' },
+                { mark: 'ASHES', game: 'ASHES OF THE<br>SINGULARITY II', image: 'img/ashes-of-the-singularity-2.jpg', url: 'https://archive.stardock.com/ashesofthesingularity/ashesofthesingularity2/press/ashes2-documents/ashes2_dateann_pressrelease.pdf', title: 'Ashes of the Singularity II:<br><em>estrategia a gran escala ya disponible</em>', description: 'El nuevo juego de estrategia en tiempo real se estrenó en Steam el 10 de noviembre.' }
+            ];
+            const dots = document.querySelectorAll('.hero-dot');
+            let current = 0;
+            function showSlide(index) {
+                current = index;
+                document.getElementById('heroMark').textContent = slides[index].mark;
+                document.getElementById('heroGame').innerHTML = slides[index].game;
+                document.getElementById('heroArt').src = slides[index].image;
+                document.getElementById('heroLink').href = slides[index].url;
+                document.getElementById('heroTitle').innerHTML = slides[index].title;
+                document.getElementById('heroDescription').textContent = slides[index].description;
+                dots.forEach((dot, i) => { dot.classList.toggle('is-current', i === index); dot.setAttribute('aria-pressed', String(i === index)); });
+            }
+            dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+            window.setInterval(() => showSlide((current + 1) % slides.length), 6000);
+        })();
+    </script>
+    <!-- pie de pagina  -->
+
+    <footer class="pie-pagina">
+        <div class="grupo-1">
+            <div class="box">
+                <figure>
+                    <img src="img/logo444.png" alt="ARZARO" id="logo444" class="logo-rayo" />
+                </figure>
+            </div>
+            <div class="box">
+                <h2>¿Quiénes somos?</h2>
+                <p>
+                    Una empresa de videojuegos ofrece experiencias únicas de entretenimiento en consola, permitiendo a los jugadores sumergirse en mundos virtuales llenos de acción, aventura y competencia. A través de consolas de última generación, juegos variados y espacios
+                    diseñados para la comodidad, brinda la oportunidad de disfrutar solo o con amigos, vivir torneos, descubrir nuevos títulos y experimentar la emoción de jugar con el mejor rendimiento y calidad. 🎮🔥
+                </p>
+                <p>
+                    para mas informacion comuniquese con nosotros.
+                </p>
+            </div>
+            <div class="box">
+                <h2>SIGUENOS:</h2>
+                <div class="redes-container">
+                    <ul>
+                        <li>
+                            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i
+                  ></a>
+                        </li>
+                        <li>
+                            <a href="#" class="instagram"><i class="fab fa-instagram"></i
+                  ></a>
+                        </li>
+                        <li>
+                            <a href="#" class="twitter"><i class="fab fa-twitter"></i
+                  ></a>
+                        </li>
+                        <li>
+                            <a href="#" class="youtube"><i class="fab fa-youtube"></i
+                  ></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
         <div class="grupo-2">
-          <small
-            >&copy; 2025 <b>Zona Gamer</b> - Todos los Derechos
+            <small>&copy; 2025 <b>Zona Gamer</b> - Todos los Derechos
             Reservados.</small
           >
         </div>
