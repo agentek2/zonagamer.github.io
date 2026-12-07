@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -143,20 +143,20 @@
 
                 <div id="options" style="font-family: 'Luckiest Guy', cursive;">
 
-                    <input placeholder="30 min gratis en PS3" readonly>
-                    <input placeholder="20 min extra en tu próxima visita" readonly>
+                    <input placeholder="30 min gratis en PS3" data-video="mp4/1.mp4" data-audio="" readonly>
+                    <input placeholder="20 min extra en tu próxima visita" data-video="mp4/2.mp4" data-audio="" readonly>
 
-                    <input placeholder="1 hora en PS4 pro pagando 15 min" readonly>
-                    <input placeholder="30 min gratis en PS4 Pro" readonly>
+                    <input placeholder="1 hora en PS4 pro pagando 15 min" data-video="mp4/3.mp4" data-audio="" readonly>
+                    <input placeholder="30 min gratis en PS4 Pro" data-video="mp4/4.mp4" data-audio="" readonly>
 
-                    <input placeholder="20 min gratis en PS4 Pro" readonly>
-                    <input placeholder="Gira otra vez" readonly>
+                    <input placeholder="20 min gratis en PS4 Pro" data-video="mp4/5.mp4" data-audio="" readonly>
+                    <input placeholder="Gira otra vez" data-video="mp4/6.mp4" data-audio="" readonly>
 
-                    <input placeholder="15 min gratis en PS4 Pro" readonly>
-                    <input placeholder="1 doritos" readonly>
+                    <input placeholder="15 min gratis en PS4 Pro" data-video="mp4/7.mp4" data-audio="" readonly>
+                    <input placeholder="1 doritos" data-video="mp4/8.mp4" data-audio="" readonly>
 
-                    <input placeholder="30 min gratis en PS5 Pro" readonly>
-                    <input placeholder="no ganaste nada" readonly>
+                    <input placeholder="30 min gratis en PS5 Pro" data-video="mp4/9.mp4" data-audio="" readonly>
+                    <input placeholder="no ganaste nada" data-video="mp4/10.mp4" data-audio="" readonly>
 
                 </div>
 
@@ -176,7 +176,7 @@
 
         <div id="popup" aria-hidden="true">
             <section class="fortune-frame" role="dialog" aria-modal="true" aria-labelledby="winnerText">
-                <video id="resultVideo" src="mp4/tf.mp4" playsinline muted preload="auto"></video>
+                <video id="resultVideo" src="mp4/tf.mp4" playsinline preload="auto" loop></video>
                 <div class="social-shade" aria-hidden="true"></div>
 
                 <aside class="desktop-sidebar" aria-label="Menú del feed de videos">
@@ -194,11 +194,6 @@
                     <div class="desktop-footer">Empresa<br>Programa<br>Términos y políticas</div>
                 </aside>
 
-                <div class="phone-status" aria-hidden="true">
-                    <span>9:41</span>
-                    <span class="status-icons"><i class="fa fa-signal"></i><i class="fa fa-wifi"></i><i class="fa fa-battery-full"></i></span>
-                </div>
-
                 <header class="social-topbar">
                     <span class="live-badge"><i class="fa fa-television" aria-hidden="true"></i> LIVE</span>
                     <span class="following-label">Siguiendo <i class="notification-dot" aria-hidden="true"></i></span>
@@ -215,15 +210,16 @@
                     <div class="social-action"><i class="fa fa-share" aria-hidden="true"></i><span>Compartir</span></div>
                 </aside>
 
-                <div class="desktop-arrows" aria-hidden="true">
-                    <span><i class="fa fa-chevron-up"></i></span>
-                    <span><i class="fa fa-chevron-down"></i></span>
+                <div class="desktop-arrows" aria-label="Cambiar video">
+                    <button id="previousVideoButton" type="button" aria-label="Video anterior"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+                    <button id="nextVideoButton" type="button" aria-label="Video siguiente"><i class="fa fa-chevron-down" aria-hidden="true"></i></button>
                 </div>
 
                 <div id="popupContent" class="social-caption">
                     <div class="creator-name">@ARZARO</div>
                     <h2 id="winnerText"></h2>
                     <p>La suerte ya decidió. ¿Te animas a girar?</p>
+                    <button id="enableVideoSound" type="button" style="display: none;">ACTIVAR SONIDO</button>
                     <button id="continueBtn" type="button" style="font-family: 'Luckiest Guy', cursive;">CONTINUAR</button>
                     <div class="sound-credit"><i class="fa fa-music" aria-hidden="true"></i> Sonido original · Zona Gamer</div>
                 </div>
@@ -237,16 +233,16 @@
                 </nav>
 
                 <div class="desktop-video-controls" aria-hidden="true">
-                    <div class="desktop-progress"><span></span></div>
+                    <div class="video-progress desktop-progress"><span class="video-progress-fill"></span></div>
                     <div class="desktop-control-row">
-                        <span><i class="fa fa-play"></i> 00:01 / 00:38</span>
+                        <span><i class="fa fa-play"></i> <span class="video-time-display"><span id="videoCurrentTime">00:00</span> / <span id="videoDuration">00:00</span></span></span>
                         <span>1.0x　 CC　 <i class="fa fa-volume-up"></i>　•••</span>
                     </div>
                 </div>
             </section>
         </div>
     </section>
-    <audio id="spinSound" src="#"></audio>
+    <audio id="spinSound" src="#" preload="auto"></audio>
     <audio id="endSound" src="mp3/great.mp3" loop></audio>
 
     <script>
@@ -307,6 +303,9 @@
         let forceSpin = false
         let paused = false
         let waitTimer = null
+        let lockedScrollY = 0
+        let savedBodyStyles = null
+        let savedHtmlOverflow = ""
 
         function resizeR() {
 
@@ -322,6 +321,9 @@
         }
 
         window.addEventListener("resize", resizeR)
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", resizeR)
+        }
 
         resizeR()
 
@@ -499,6 +501,156 @@
 
         const endSound = document.getElementById("endSound")
         const resultVideo = document.getElementById("resultVideo")
+        const enableVideoSound = document.getElementById("enableVideoSound")
+        const defaultVideoSrc = resultVideo.getAttribute("src")
+        const defaultAudioSrc = ""
+        const popup = document.getElementById("popup")
+        let videoSlideTimer = null
+        let videoSlideBusy = false
+        let videoProgressFrame = null
+        const videoProgressFills = document.querySelectorAll(".video-progress-fill")
+        const videoCurrentTime = document.getElementById("videoCurrentTime")
+        const videoDuration = document.getElementById("videoDuration")
+
+        document.querySelector(".fortune-frame").addEventListener("click", event => {
+            if (popup.style.display !== "flex") return
+            if (event.target.closest("button, a, input")) return
+
+            const bounds = resultVideo.getBoundingClientRect()
+            const insideVideo = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+                event.clientY >= bounds.top && event.clientY <= bounds.bottom
+            if (!insideVideo) return
+
+            if (resultVideo.paused) {
+                resultVideo.play().catch(error => console.warn("No se pudo reanudar el video:", error))
+            } else {
+                resultVideo.pause()
+            }
+        })
+
+        function formatVideoTime(value) {
+            if (!Number.isFinite(value) || value < 0) return "00:00"
+            const totalSeconds = Math.floor(value)
+            const minutes = Math.floor(totalSeconds / 60)
+            const seconds = totalSeconds % 60
+            return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`
+        }
+
+        function updateVideoProgress() {
+            const duration = Number.isFinite(resultVideo.duration) ? resultVideo.duration : 0
+            const current = Number.isFinite(resultVideo.currentTime) ? resultVideo.currentTime : 0
+            const progress = duration > 0 ? Math.max(0, Math.min(100, (current / duration) * 100)) : 0
+
+            videoProgressFills.forEach(fill => {
+                fill.style.width = `${progress}%`
+            })
+            const bottomNav = document.querySelector(".social-bottom-nav")
+            if (bottomNav) bottomNav.style.setProperty("--video-progress", `${progress}%`)
+
+            if (videoCurrentTime) videoCurrentTime.textContent = formatVideoTime(current)
+            if (videoDuration) videoDuration.textContent = formatVideoTime(duration)
+        }
+
+        function syncVideoProgress() {
+            cancelAnimationFrame(videoProgressFrame)
+            updateVideoProgress()
+
+            if (!resultVideo.paused && !resultVideo.ended) {
+                videoProgressFrame = requestAnimationFrame(syncVideoProgress)
+            }
+        }
+
+        function stopVideoProgressSync() {
+            cancelAnimationFrame(videoProgressFrame)
+            videoProgressFrame = null
+            updateVideoProgress()
+        }
+
+        resultVideo.addEventListener("timeupdate", updateVideoProgress)
+        resultVideo.addEventListener("loadedmetadata", updateVideoProgress)
+        resultVideo.addEventListener("durationchange", updateVideoProgress)
+        resultVideo.addEventListener("seeked", updateVideoProgress)
+        resultVideo.addEventListener("play", syncVideoProgress)
+        resultVideo.addEventListener("pause", stopVideoProgressSync)
+        resultVideo.addEventListener("ended", stopVideoProgressSync)
+
+        async function playResultVideo() {
+            try {
+                if (resultVideo.readyState < HTMLMediaElement.HAVE_METADATA) {
+                    await new Promise((resolve, reject) => {
+                        const onLoaded = () => {
+                            resultVideo.removeEventListener("error", onError)
+                            resolve()
+                        }
+                        const onError = () => {
+                            resultVideo.removeEventListener("loadedmetadata", onLoaded)
+                            reject(new Error("No se pudo cargar el archivo de video."))
+                        }
+                        resultVideo.addEventListener("loadedmetadata", onLoaded, { once: true })
+                        resultVideo.addEventListener("error", onError, { once: true })
+                    })
+                }
+
+                resultVideo.currentTime = 0
+                updateVideoProgress()
+                await resultVideo.play()
+            } catch (error) {
+                if (resultVideo.muted) {
+                    console.warn("No se pudo iniciar el video del resultado:", error)
+                    return
+                }
+
+                // Si el navegador bloquea el autoplay con audio, reproduce el video
+                // en silencio y permite activar el sonido con un toque.
+                resultVideo.muted = true
+                try {
+                    await resultVideo.play()
+                    enableVideoSound.style.display = "inline-block"
+                } catch (playError) {
+                    console.error("No se pudo reproducir el video del resultado:", playError)
+                }
+            }
+        }
+
+        function lockPageScroll() {
+            if (savedBodyStyles) return
+
+            const body = document.body
+            const html = document.documentElement
+            lockedScrollY = window.scrollY
+            savedBodyStyles = {
+                position: body.style.position,
+                top: body.style.top,
+                left: body.style.left,
+                right: body.style.right,
+                width: body.style.width,
+                overflow: body.style.overflow
+            }
+            savedHtmlOverflow = html.style.overflow
+
+            body.classList.add("popup-scroll-locked")
+            html.classList.add("popup-scroll-locked")
+            body.style.position = "fixed"
+            body.style.top = `-${lockedScrollY}px`
+            body.style.left = "0"
+            body.style.right = "0"
+            body.style.width = "100%"
+            body.style.overflow = "hidden"
+            html.style.overflow = "hidden"
+        }
+
+        function unlockPageScroll() {
+            if (!savedBodyStyles) return
+
+            const body = document.body
+            const html = document.documentElement
+            body.classList.remove("popup-scroll-locked")
+            html.classList.remove("popup-scroll-locked")
+            Object.assign(body.style, savedBodyStyles)
+            html.style.overflow = savedHtmlOverflow
+            savedBodyStyles = null
+            window.scrollTo(0, lockedScrollY)
+        }
 
         let power = 0
 
@@ -550,7 +702,7 @@
 
             fill.style.width = "0%"
 
-            extraSpeed = 0.25 * (power / 100)
+            extraSpeed = 0.65 + 0.85 * (power / 100)
 
             forceSpin = true
 
@@ -590,54 +742,73 @@
             }
         })
 
-        function winner() {
-
+        function winnerIndex() {
             const o = opts()
-
             const slice = Math.PI * 2 / o.length
-
             const n = (angle % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)
-
             const p = (3 * Math.PI / 2 - n + Math.PI * 2) % (Math.PI * 2)
+            return Math.floor(p / slice) % o.length
+        }
 
-            return o[Math.floor(p / slice)]
-
+        function winner() {
+            return opts()[winnerIndex()]
         }
 
         function pauseOnWinner() {
 
             paused = true
+            lockPageScroll()
 
-            endSound.play().catch(error => console.warn("No se pudo iniciar la música del resultado:", error))
+            const selectedOption = document.querySelectorAll("#options input")[winnerIndex()]
+            const videoSrc = (selectedOption && selectedOption.dataset.video.trim()) || defaultVideoSrc
+            const audioSrc = (selectedOption && selectedOption.dataset.audio.trim()) || defaultAudioSrc
+            if (resultVideo.getAttribute("src") !== videoSrc) {
+                resultVideo.pause()
+                resultVideo.setAttribute("src", videoSrc)
+                resultVideo.load()
+            }
+            if (endSound.getAttribute("src") !== audioSrc) {
+                endSound.pause()
+                if (audioSrc) {
+                    endSound.setAttribute("src", audioSrc)
+                    endSound.load()
+                }
+            }
+
+            resultVideo.muted = Boolean(audioSrc)
+            if (audioSrc) {
+                endSound.play().catch(error => console.warn("No se pudo iniciar la música del resultado:", error))
+            }
 
             winnerText.textContent = "Resultado: " + winner()
 
             popup.style.display = "flex"
             popup.setAttribute("aria-hidden", "false")
             popup.classList.add("golden-sky")
-            resultVideo.currentTime = 0
-            resultVideo.play().catch(error => console.warn("No se pudo iniciar el video del resultado:", error))
-
-            waitTimer = setTimeout(() => {
-
-                closePopup()
-
-            }, 60000)
+            enableVideoSound.style.display = "none"
+            playResultVideo()
 
         }
 
         function closePopup() {
 
+            if (popup.style.display === "none") return
+
             clearTimeout(waitTimer)
+            clearTimeout(videoSlideTimer)
+            videoSlideBusy = false
+            resultVideo.classList.remove("video-exit-up", "video-exit-down", "video-enter-from-above", "video-enter-from-below")
 
             popup.style.display = "none"
             popup.setAttribute("aria-hidden", "true")
             popup.classList.remove("golden-sky")
+            unlockPageScroll()
 
             endSound.pause()
             endSound.currentTime = 0
             resultVideo.pause()
             resultVideo.currentTime = 0
+            enableVideoSound.style.display = "none"
 
             crack.style.display = "none"
 
@@ -652,8 +823,116 @@
         const continueBtn = document.getElementById("continueBtn")
 
         continueBtn.addEventListener("click", closePopup)
+        enableVideoSound.addEventListener("click", () => {
+            resultVideo.muted = false
+            resultVideo.play().then(() => {
+                enableVideoSound.style.display = "none"
+            }).catch(error => console.warn("No se pudo activar el sonido del video:", error))
+        })
 
-        continueBtn.addEventListener("touchstart", closePopup)
+        function slideResultVideo(direction) {
+            if (videoSlideBusy || popup.style.display !== "flex") return
+
+            videoSlideBusy = true
+            const exitsUp = direction === "up"
+            const exitClass = exitsUp ? "video-exit-up" : "video-exit-down"
+            const enterClass = exitsUp ? "video-enter-from-below" : "video-enter-from-above"
+
+            resultVideo.classList.add(exitClass)
+            videoSlideTimer = setTimeout(() => {
+                if (popup.style.display !== "flex") {
+                    videoSlideBusy = false
+                    return
+                }
+
+                resultVideo.classList.remove(exitClass)
+                resultVideo.classList.add(enterClass)
+                resultVideo.pause()
+                playResultVideo()
+                void resultVideo.offsetHeight
+
+                requestAnimationFrame(() => {
+                    resultVideo.classList.remove(enterClass)
+                    videoSlideTimer = setTimeout(() => {
+                        videoSlideBusy = false
+                    }, 320)
+                })
+            }, 320)
+        }
+
+        const previousVideoButton = document.getElementById("previousVideoButton")
+        const nextVideoButton = document.getElementById("nextVideoButton")
+        let lastDesktopNavigationAt = 0
+
+        previousVideoButton.addEventListener("click", () => slideResultVideo("down"))
+        nextVideoButton.addEventListener("click", () => slideResultVideo("up"))
+
+        popup.addEventListener("wheel", event => {
+            if (popup.style.display !== "flex" || !window.matchMedia("(min-width: 769px) and (orientation: landscape)").matches) return
+
+            event.preventDefault()
+            if (Math.abs(event.deltaY) < 1) return
+
+            const now = Date.now()
+            if (now - lastDesktopNavigationAt < 550) return
+            lastDesktopNavigationAt = now
+            slideResultVideo(event.deltaY > 0 ? "up" : "down")
+        }, {
+            passive: false
+        })
+
+        window.addEventListener("keydown", event => {
+            if (popup.style.display !== "flex" || event.repeat) return
+
+            const isDesktop = window.matchMedia("(min-width: 769px) and (orientation: landscape)").matches
+            if (!isDesktop) return
+
+            if (event.key === "ArrowDown" || event.key === "PageDown") {
+                event.preventDefault()
+                slideResultVideo("up")
+            } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+                event.preventDefault()
+                slideResultVideo("down")
+            }
+        })
+
+        let swipeStart = null
+
+        popup.addEventListener("touchstart", event => {
+            if (event.touches.length !== 1) {
+                swipeStart = null
+                return
+            }
+
+            swipeStart = {
+                x: event.touches[0].clientX,
+                y: event.touches[0].clientY
+            }
+        }, {
+            passive: true
+        })
+
+        popup.addEventListener("touchend", event => {
+            if (!swipeStart || !event.changedTouches.length) return
+
+            const touch = event.changedTouches[0]
+            const swipeDeltaY = swipeStart.y - touch.clientY
+            const swipeAcross = Math.abs(swipeStart.x - touch.clientX)
+            swipeStart = null
+
+            if (Math.abs(swipeDeltaY) > 60 && Math.abs(swipeDeltaY) > swipeAcross * 1.2) {
+                event.preventDefault()
+                slideResultVideo(swipeDeltaY > 0 ? "up" : "down")
+            }
+        }, {
+            passive: false
+        })
+
+        popup.addEventListener("touchcancel", () => {
+            swipeStart = null
+        }, {
+            passive: true
+        })
     </script>
 
     <!-- pie de pagina  -->
